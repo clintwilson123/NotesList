@@ -1,19 +1,18 @@
-// context/GoalsProvider.js
+
 import { createContext, useState, useEffect } from "react";
 import { collection, addDoc, getDocs, updateDoc, deleteDoc, doc } from "firebase/firestore";
-import { db } from "../firebaseConfig"; // make sure path is correct
-
+import { db } from "../firebaseConfig"; 
 export const GoalsContext = createContext();
 
 export function GoalsProvider({ children }) {
   const [goals, setGoals] = useState([]);
 
-  // Fetch goals from Firebase when the provider mounts
+  
   useEffect(() => {
     fetchGoals();
   }, []);
 
-  // Fetch all goals
+  
   async function fetchGoals() {
     try {
       const snapshot = await getDocs(collection(db, 'goals'));
@@ -27,7 +26,7 @@ export function GoalsProvider({ children }) {
     }
   }
 
-  // Create a new goal
+  
   async function createGoal(goalData) {
     try {
       const docRef = await addDoc(collection(db, "goals"), goalData);
@@ -37,7 +36,7 @@ export function GoalsProvider({ children }) {
     }
   }
 
-  // Update a goal
+  
   async function updateGoal(id, updatedFields) {
     try {
       const goalRef = doc(db, "goals", id);
@@ -50,7 +49,7 @@ export function GoalsProvider({ children }) {
     }
   }
 
-  // Delete a goal
+  
   async function deleteGoal(id) {
     try {
       const goalRef = doc(db, "goals", id);
